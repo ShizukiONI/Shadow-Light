@@ -2,6 +2,7 @@
 #include "Collision.h"
 #include "../Player/Player.h"
 #include "../Enemy/EnemyA.h"
+#include "../Enemy/EnemyB.h"
 #include "../Map/MapParameter.h"
 #include "../Map/MapChip.h"
 #include "../World/World.h"
@@ -212,6 +213,9 @@ bool CheckPlayerAttackEnemyCollision(int enemyIndex)
     return false;
 }
 
+
+
+
 bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY)
 {
     // マップ範囲外なら衝突しない
@@ -224,8 +228,7 @@ bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY)
     MapChipData chip = GetMapChipData(mapX, mapY, g_WorldType);
 
     //現在の世界と違うブロックなら衝突しない
-    if (chip.data == nullptr ||
-        chip.data->world != g_WorldType)
+    if (chip.data == nullptr || chip.data->world != g_WorldType)
     {
         return false;
     }
@@ -317,4 +320,26 @@ float CheckEnemyACollisionY(float nextY, float enemyX, float currentY)
     }
 
     return nextY;
+}
+
+
+
+
+bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
+{
+    if (mapX < 0 || mapX >= MAP_CHIP_X_NUM || mapY < 0 || mapY >= MAP_CHIP_Y_NUM)
+    {
+        return false;
+    }
+
+    MapChipData chip = GetMapChipData(mapX, mapY, g_WorldType);
+
+    if (chip.data == nullptr || chip.data->world != g_WorldType)
+    {
+        return false;
+    }
+
+
+
+    return false;
 }

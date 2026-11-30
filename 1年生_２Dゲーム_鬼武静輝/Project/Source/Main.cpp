@@ -3,6 +3,7 @@
 #include "../Source/Map/Block.h"
 #include "Input/Input.h"
 #include "../Source/Enemy/EnemyA.h"
+#include"../Source/Enemy/EnemyB.h"
 #include "Player/Player.h"
 #include "../Source/World/World.h"
 #include "../Source/Camera/Camera.h"
@@ -19,6 +20,7 @@ void DrawWorldScene(WorldType world)
     DrawWorldBackGround(world);
     DrawMap();
     DrawEnemy();
+    DrawEnemyB();
     DrawPlayer();
 
     // 元の世界に戻す
@@ -87,16 +89,19 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
     InitInput();
     InitPlayer();
     InitEnemy();
+    InitEnemyB();
     InitWorld();
     InitCamera();
 
     LoadPlayer();
     LoadMap();
     LoadEnemy();
+    LoadEnemyB();
 
     StartMap();
     StartPlayer();
     StartEnemy();
+    StartEnemyB();
 
     SetDrawScreen(DX_SCREEN_BACK);
 
@@ -107,6 +112,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
         UpdateInput();
         UpdatePlayer();
         UpdateEnemy();
+        UpdateEnemyB();
         UpdateWorld();
         UpdateWorldEffect();
         StepCamera();

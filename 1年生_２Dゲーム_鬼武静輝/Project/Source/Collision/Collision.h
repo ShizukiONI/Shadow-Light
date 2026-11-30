@@ -12,3 +12,6 @@ bool CheckPlayerAttackEnemyCollision(int enemyIndex);
 bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY);
 float CheckEnemyACollisiomX(float nextX, float enemyAY, float currentX);
 float CheckEnemyACollisionY(float nextY, float enamyAY, float currentY);
+
+//EnemyB
+bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY);

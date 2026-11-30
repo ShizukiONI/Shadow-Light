@@ -78,7 +78,7 @@ void LoadEnemyBMap()
         {
             int map = fgetc(fp);
 
-            if (map == 3 && g_EnemyBMapCount < ENEMY_B_MAX)
+            if (map == 4 && g_EnemyBMapCount < ENEMY_B_MAX)
             {
                 g_EnemyB[g_EnemyBMapCount].hitStopTimer = 0;
                 g_EnemyB[g_EnemyBMapCount].active = true;
@@ -144,7 +144,12 @@ void DrawEnemyB()
         EnemyBAnimationType animType = enemyB->playAnim;
         AnimationData* animData = &g_EnemyB->animation[animType];
 
-        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH)
+        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f;
+        float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f;
+
+        DrawAnimation(animData, (drawX - camera.pos.x) * CAMERA_ZOOM,
+                                (drawY - camera.pos.y) * CAMERA_ZOOM,
+            enemyB->isTurn, false, CAMERA_ZOOM * (ENEMY_B_WIDTH / 128.0f), CAMERA_ZOOM * (ENEMY_B_HEIGHT / 128.0f));
     }
 }
 

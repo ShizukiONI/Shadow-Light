@@ -6,7 +6,6 @@
 
 MapChipData g_MapChip[WORLD_MAX][MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
-
 void LoadMapChipData(WorldType world)
 {
 	FILE* fp;
