@@ -1,6 +1,7 @@
 ﻿#include "EnemyB.h"
 #include "../Map/MapChip.h"
 #include "../Camera/Camera.h"
+#include "math.h"
 
 EnemyBdata g_EnemyB[ENEMY_B_MAX];
 
@@ -34,6 +35,8 @@ void InitEnemyB()
         g_EnemyB[i].pos = VGet(0.0f, 0.0f, 0.0f);
         g_EnemyB[i].velocityX = 0.0f;
         g_EnemyB[i].velocityY = 0.0f;
+        g_EnemyB[i].startY = 0.0f;
+        g_EnemyB[i].floatTimer = 0.0f;
 
         for (int j = 0; j < ENEMY_B_ANIM_MAX; j++)
         {
@@ -80,6 +83,7 @@ void LoadEnemyBMap()
                 g_EnemyB[g_EnemyBMapCount].hitStopTimer = 0;
                 g_EnemyB[g_EnemyBMapCount].active = true;
                 g_EnemyB[g_EnemyBMapCount].pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
+                g_EnemyB[g_EnemyBMapCount].startY = g_EnemyB[g_EnemyBMapCount].pos.y;
 
                 g_EnemyBMapCount++;
             }
@@ -110,10 +114,38 @@ void StartEnemyB()
 
 void UpdateEnemyB()
 {
+    for (int i = 0; i < g_EnemyBMapCount; i++)
+    {
+        EnemyBdata* enemyB = &g_EnemyB[i];
+
+        if (!enemyB->active)continue;
+
+        enemyB->floatTimer += ENEMY_B_FLOAT_SPEED;
+
+        enemyB->pos.y = enemyB->startY + sinf(enemyB->floatTimer) * ENEMY_B_FLOAT_HEIGHT;
+
+        UpdateEnemyBAnimation(i);
+    }
 }
 
 void DrawEnemyB()
 {
+    CameraData camera = GetCamera();
+
+    for (int i = 0; i < g_EnemyBMapCount; i++)
+    {
+        EnemyBdata* enemyB = &g_EnemyB[i];
+
+        if (!enemyB->active)
+        {
+            continue;
+        }
+
+        EnemyBAnimationType animType = enemyB->playAnim;
+        AnimationData* animData = &g_EnemyB->animation[animType];
+
+        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH)
+    }
 }
 
 void FinEnemyB()
