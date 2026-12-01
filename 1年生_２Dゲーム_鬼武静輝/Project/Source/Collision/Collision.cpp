@@ -343,3 +343,69 @@ bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
 
     return false;
 }
+
+float CheckEnemyBCollisionX(float nextX, float enemyBY, float currentX)
+{
+    float hitX = (ENEMY_B_WIDTH - ENEMY_HIT_WIDTH) / 2.0f;
+    float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
+
+    int startX = (int)((nextX + hitX) / MAP_CHIP_WIDTH);
+    int endX = (int)((nextX + hitX + ENEMY_B_HIT_HEIGHT - 1) / MAP_CHIP_HEIGHT);
+
+    int startY = (int)((enemyBY + hitY) / MAP_CHIP_HEIGHT);
+    int endY = (int)((enemyBY + hitY + ENEMY_HIT_HEIGHT - 1) / MAP_CHIP_HEIGHT);
+
+    for (int y = startY; y <= endY; y++)
+    {
+        for (int x = startX; x <= endX; x++)
+        {
+            if (!CheckEnenyBBlockCollision(VGet(nextX,enemyBY,0.0f),x,y))
+            {
+                continue;
+            }
+
+            if (nextX > currentX)
+            {
+                return x *  MAP_CHIP_WIDTH - ENEMY_HIT_WIDTH - hitX;
+            }
+            else if(nextX < currentX)
+            {
+                return (x + 1) * MAP_CHIP_WIDTH - hitX;
+            }
+        }
+    }
+    return nextX;
+}
+
+float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
+{
+    float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
+    float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
+
+    int startX = (int)((enemyBX + hitX) / MAP_CHIP_WIDTH);
+    int endX = (int)((enemyBX + hitX + ENEMY_B_HIT_WIDTH - 1) / MAP_CHIP_WIDTH);
+
+    int startY = (int)((nextY + hitY) / MAP_CHIP_HEIGHT);
+    int endY = (int)((nextY + hitY + ENEMY_HIT_HEIGHT - 0.01f) / MAP_CHIP_HEIGHT);
+
+    for (int y = startY; y <= endY; y++)
+    {
+        for (int x = startX; x <= endX; x++)
+        {
+            if (!CheckEnemyABlockCollision(VGet(enemyBX, nextY, 0.0f), x, y))
+            {
+                continue;
+            }
+
+            if (nextY > currentY)
+            {
+                return y * MAP_CHIP_HEIGHT - ENEMY_B_HIT_HEIGHT - hitY;
+            }
+            else if (nextY < currentY)
+            {
+                return (y + 1) * MAP_CHIP_HEIGHT - hitY;
+            }
+        }
+    }
+    return nextY;
+}
