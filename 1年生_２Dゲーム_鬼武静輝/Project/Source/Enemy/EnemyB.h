@@ -12,7 +12,7 @@
 #define ENEMY_B_HIT_HEIGHT (30)
 #define ENEMY_B_GRAVITY (0.5f)
 #define ENEMY_B_FLOAT_SPEED (0.05f)
-#define ENEMY_B_FLOAT_HEIGHT (20.0f)
+#define ENEMY_B_FLOAT_HEIGHT (60.0f)
 
 enum EnemyBAnimationType
 {

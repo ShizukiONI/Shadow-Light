@@ -1,4 +1,5 @@
 ﻿#include "EnemyB.h"
+#include "../Collision/Collision.h"
 #include "../Map/MapChip.h"
 #include "../Camera/Camera.h"
 #include "math.h"
@@ -120,9 +121,17 @@ void UpdateEnemyB()
 
         if (!enemyB->active)continue;
 
-        enemyB->floatTimer += ENEMY_B_FLOAT_SPEED;
 
-        enemyB->pos.y = enemyB->startY + sinf(enemyB->floatTimer) * ENEMY_B_FLOAT_HEIGHT;
+        float nextY = enemyB->startY + sinf(enemyB->floatTimer) * ENEMY_B_FLOAT_HEIGHT;
+
+        float afterY = CheckEnemyBCollisionY(nextY, enemyB->pos.x, enemyB->pos.y);
+
+        if (afterY == nextY)
+        {
+            enemyB->floatTimer += ENEMY_B_FLOAT_SPEED;
+        }
+
+        enemyB->pos.y = afterY;
 
         UpdateEnemyBAnimation(i);
     }

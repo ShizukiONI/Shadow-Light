@@ -386,13 +386,13 @@ float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
     int endX = (int)((enemyBX + hitX + ENEMY_B_HIT_WIDTH - 1) / MAP_CHIP_WIDTH);
 
     int startY = (int)((nextY + hitY) / MAP_CHIP_HEIGHT);
-    int endY = (int)((nextY + hitY + ENEMY_HIT_HEIGHT - 0.01f) / MAP_CHIP_HEIGHT);
+    int endY = (int)((nextY + hitY + ENEMY_B_HIT_HEIGHT - 0.01f) / MAP_CHIP_HEIGHT);
 
     for (int y = startY; y <= endY; y++)
     {
         for (int x = startX; x <= endX; x++)
         {
-            if (!CheckEnemyABlockCollision(VGet(enemyBX, nextY, 0.0f), x, y))
+            if (!CheckEnenyBBlockCollision(VGet(enemyBX, nextY, 0.0f), x, y))
             {
                 continue;
             }
