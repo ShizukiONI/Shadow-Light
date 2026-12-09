@@ -209,8 +209,6 @@ bool CheckPlayerAttackEnemyCollision(int enemyIndex)
     float enemyBottom = enemyTop + ENEMY_HIT_HEIGHT;
 
     return attackRight > enemyLeft && attackLeft < enemyRight && playerBottom > enemyTop && playerTop < enemyBottom;
-
-    return false;
 }
 
 
@@ -247,8 +245,6 @@ bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY)
     float enemyBottom = enemyTop + ENEMY_HIT_HEIGHT;
 
     return(enemyRight > blockLeft && enemyLeft < blockRight && enemyBottom > blockTop && enemyTop < blockBottom);
-
-    return false;
 }
 
 float CheckEnemyACollisiomX(float nextX, float enemyAY, float currentX)
@@ -325,7 +321,7 @@ float CheckEnemyACollisionY(float nextY, float enemyX, float currentY)
 
 
 
-bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
+bool CheckEnemyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
 {
     if (mapX < 0 || mapX >= MAP_CHIP_X_NUM || mapY < 0 || mapY >= MAP_CHIP_Y_NUM)
     {
@@ -339,14 +335,32 @@ bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
         return false;
     }
 
+    float blockLeft = mapX * MAP_CHIP_WIDTH;
+    float blockTop = mapY * MAP_CHIP_HEIGHT;
 
+    float blockRight = blockLeft + MAP_CHIP_WIDTH;
+    float blockBottom = blockTop + MAP_CHIP_HEIGHT;
 
-    return false;
+    float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
+    float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
+
+    float enemyLeft = enemyBpos.x + hitX;
+    float enemyTop = enemyBpos.y + hitY;
+
+    float enemyRight = enemyLeft + ENEMY_B_HIT_WIDTH;
+    float enemyBottom = enemyTop + ENEMY_B_HIT_HEIGHT;
+
+    return (
+        enemyRight > blockLeft &&
+        enemyLeft < blockRight &&
+        enemyBottom > blockTop &&
+        enemyTop < blockBottom
+        );
 }
 
 float CheckEnemyBCollisionX(float nextX, float enemyBY, float currentX)
 {
-    float hitX = (ENEMY_B_WIDTH - ENEMY_HIT_WIDTH) / 2.0f;
+    float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
     float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
 
     int startX = (int)((nextX + hitX) / MAP_CHIP_WIDTH);
@@ -359,7 +373,7 @@ float CheckEnemyBCollisionX(float nextX, float enemyBY, float currentX)
     {
         for (int x = startX; x <= endX; x++)
         {
-            if (!CheckEnenyBBlockCollision(VGet(nextX,enemyBY,0.0f),x,y))
+            if (!CheckEnemyBBlockCollision(VGet(nextX,enemyBY,0.0f),x,y))
             {
                 continue;
             }
@@ -386,13 +400,14 @@ float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
     int endX = (int)((enemyBX + hitX + ENEMY_B_HIT_WIDTH - 1) / MAP_CHIP_WIDTH);
 
     int startY = (int)((nextY + hitY) / MAP_CHIP_HEIGHT);
-    int endY = (int)((nextY + hitY + ENEMY_B_HIT_HEIGHT - 0.01f) / MAP_CHIP_HEIGHT);
+    int endY = (int)((nextY + hitY + ENEMY_B_HIT_HEIGHT - 0.001f) / MAP_CHIP_HEIGHT);
 
     for (int y = startY; y <= endY; y++)
     {
         for (int x = startX; x <= endX; x++)
         {
-            if (!CheckEnenyBBlockCollision(VGet(enemyBX, nextY, 0.0f), x, y))
+            if (!CheckEnemyBBlockCollision(
+                VGet(enemyBX, nextY, 0.0f), x, y))
             {
                 continue;
             }
@@ -407,5 +422,6 @@ float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
             }
         }
     }
+
     return nextY;
 }

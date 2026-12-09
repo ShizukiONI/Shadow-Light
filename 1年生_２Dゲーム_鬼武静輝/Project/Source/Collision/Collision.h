@@ -14,6 +14,6 @@ float CheckEnemyACollisiomX(float nextX, float enemyAY, float currentX);
 float CheckEnemyACollisionY(float nextY, float enamyAY, float currentY);
 
 //EnemyB
-bool CheckEnenyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY);
+bool CheckEnemyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY);
 float CheckEnemyBCollisionX(float nextX, float enemyBY, float currentX);
 float CheckEnemyBCollisionY(float nextY, float enemyBY, float currentY);

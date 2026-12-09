@@ -85,6 +85,7 @@ void LoadEnemyBMap()
                 g_EnemyB[g_EnemyBMapCount].active = true;
                 g_EnemyB[g_EnemyBMapCount].pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
                 g_EnemyB[g_EnemyBMapCount].startY = g_EnemyB[g_EnemyBMapCount].pos.y;
+                g_EnemyB[g_EnemyBMapCount].floatDirection = VGet(0.0f, 1.0f, 0.0f);
 
                 g_EnemyBMapCount++;
             }
@@ -121,14 +122,31 @@ void UpdateEnemyB()
 
         if (!enemyB->active)continue;
 
+        float nextY = enemyB->pos.y
+            + enemyB->floatDirection.y * ENEMY_B_FLOAT_SPEED * 10.0f;
 
-        float nextY = enemyB->startY + sinf(enemyB->floatTimer) * ENEMY_B_FLOAT_HEIGHT;
+        // 通常の浮遊範囲
+        float upperY = enemyB->startY - ENEMY_B_FLOAT_HEIGHT;
+        float lowerY = enemyB->startY + ENEMY_B_FLOAT_HEIGHT;
 
-        float afterY = CheckEnemyBCollisionY(nextY, enemyB->pos.x, enemyB->pos.y);
-
-        if (afterY == nextY)
+        if (nextY < upperY || nextY > lowerY)
         {
-            enemyB->floatTimer += ENEMY_B_FLOAT_SPEED;
+            enemyB->floatDirection.y *= -1.0f;
+
+            nextY = enemyB->pos.y
+                + enemyB->floatDirection.y * ENEMY_B_FLOAT_SPEED * 10.0f;
+        }
+
+        // ブロックとの衝突判定
+        float afterY = CheckEnemyBCollisionY(
+            nextY,
+            enemyB->pos.x,
+            enemyB->pos.y
+        );
+
+        if (afterY != nextY)
+        {
+            enemyB->floatDirection.y *= -1.0f;
         }
 
         enemyB->pos.y = afterY;
@@ -153,12 +171,25 @@ void DrawEnemyB()
         EnemyBAnimationType animType = enemyB->playAnim;
         AnimationData* animData = &g_EnemyB->animation[animType];
 
-        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f;
-        float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f;
+        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + 28.0f;
+        float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f + 28.0f;
 
         DrawAnimation(animData, (drawX - camera.pos.x) * CAMERA_ZOOM,
                                 (drawY - camera.pos.y) * CAMERA_ZOOM,
             enemyB->isTurn, false, CAMERA_ZOOM * (ENEMY_B_WIDTH / 128.0f), CAMERA_ZOOM * (ENEMY_B_HEIGHT / 128.0f));
+
+        // 当たり判定の位置とサイズ
+        float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
+        float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
+
+        // 画面上の当たり判定の座標
+        float boxLeft = (enemyB->pos.x + hitX - camera.pos.x) * CAMERA_ZOOM;
+        float boxTop = (enemyB->pos.y + hitY - camera.pos.y) * CAMERA_ZOOM;
+
+        float boxRight = boxLeft + ENEMY_B_HIT_WIDTH * CAMERA_ZOOM;
+        float boxBottom = boxTop + ENEMY_B_HIT_HEIGHT * CAMERA_ZOOM;
+
+        DrawBox((int)boxLeft, (int)boxTop, (int)boxRight, (int)boxBottom, GetColor(255, 0, 0), FALSE);
     }
 }
 

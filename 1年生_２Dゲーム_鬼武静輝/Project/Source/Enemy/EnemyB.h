@@ -12,7 +12,7 @@
 #define ENEMY_B_HIT_HEIGHT (30)
 #define ENEMY_B_GRAVITY (0.5f)
 #define ENEMY_B_FLOAT_SPEED (0.05f)
-#define ENEMY_B_FLOAT_HEIGHT (60.0f)
+#define ENEMY_B_FLOAT_HEIGHT (120.0f)
 
 enum EnemyBAnimationType
 {
@@ -34,6 +34,7 @@ struct EnemyBdata
     float velocityY;
     float startY;
     float floatTimer;
+    VECTOR floatDirection;
 
     AnimationData animation[ENEMY_B_ANIM_MAX];
     EnemyBAnimationType playAnim;
