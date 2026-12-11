@@ -5,6 +5,7 @@
 #include "../Camera/Camera.h"
 #include "../Collision/Collision.h"
 #include "../Enemy/EnemyA.h"
+#include "../Enemy/EnemyB.h"
 #include "../Map/MapChip.h"
 
 
@@ -269,7 +270,6 @@ void StepPlayer()
     }
 }
 
-
 void UpdatePlayer()
 {
     if (!g_PlayerData.active)
@@ -302,12 +302,45 @@ void UpdatePlayer()
         g_PlayerData.isKnockback = true;
 
         // 横方向に反発
-        g_PlayerData.knockbackX =
-            g_PlayerData.isTurn
-            ? PLAYER_KNOCKBACK_X
-            : -PLAYER_KNOCKBACK_X;
+        if (g_PlayerData.isTurn)
+        {
+            // 左向きの場合
+            g_PlayerData.knockbackX = PLAYER_KNOCKBACK_X;
+        }
+        else
+        {
+            // 右向きの場合
+            g_PlayerData.knockbackX = -PLAYER_KNOCKBACK_X;
+        }
 
         // 上方向に反発
+        g_PlayerData.moveY = PLAYER_KNOCKBACK_Y;
+    }
+
+    int hitEnemyBIndex = CheckPlayerEnemyBCollision();
+
+    if (hitEnemyBIndex != -1 && !g_PlayerData.isKnockback)
+    {
+        g_PlayerData.hp--;
+
+        if (g_PlayerData.hp < 0)
+        {
+            g_PlayerData.hp = 0;
+        }
+
+        g_EnemyB[hitEnemyBIndex].hitStopTimer = 30;
+
+        g_PlayerData.isKnockback = true;
+
+        if (g_PlayerData.isTurn)
+        {
+            g_PlayerData.knockbackX = PLAYER_KNOCKBACK_X;
+        }
+        else
+        {
+            g_PlayerData.knockbackX = -PLAYER_KNOCKBACK_X;
+        }
+
         g_PlayerData.moveY = PLAYER_KNOCKBACK_Y;
     }
 

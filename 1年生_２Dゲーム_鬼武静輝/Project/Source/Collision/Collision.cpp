@@ -141,7 +141,6 @@ int CheckPlayerEnemyACollision()
 
     float playerLeft = player.pos.x + (PLAYER_WIDTH - PLAYER_HIT_WIDTH) / 2.0f;
     float playerTop = player.pos.y + 8.0f + (PLAYER_HEIGHT - PLAYER_HIT_HEIGHT) / 2.0f;
-
     float playerRight = playerLeft + PLAYER_HIT_WIDTH;
     float playerBottom = playerTop + PLAYER_HIT_HEIGHT;
 
@@ -211,6 +210,44 @@ bool CheckPlayerAttackEnemyCollision(int enemyIndex)
     return attackRight > enemyLeft && attackLeft < enemyRight && playerBottom > enemyTop && playerTop < enemyBottom;
 }
 
+int CheckPlayerEnemyBCollision()
+{
+    PlayerData player = GetPlayer();
+
+    if (!player.active)
+    {
+        return -1;
+    }
+
+    float playerLeft = player.pos.x + (PLAYER_WIDTH - PLAYER_HIT_WIDTH) / 2.0f;
+    float playerTop = player.pos.y + 8.0f + (PLAYER_HEIGHT - PLAYER_HIT_HEIGHT) / 2.0f;
+    float playerRight = playerLeft + PLAYER_HIT_WIDTH;
+    float playerBottom = playerTop + PLAYER_HIT_HEIGHT;
+
+    for (int i = 0; i < g_EnemyBMapCount; i++)
+    {
+        EnemyBdata* enemyB = &g_EnemyB[i];
+
+        if (!enemyB->active)
+        {
+            continue;
+        }
+
+        float enemyLeft = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_WIDTH) / 2.0f + (ENEMY_WIDTH - ENEMY_HIT_WIDTH) / 2.0f;
+        float enemyTop = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_HEIGHT) / 2.0f + (ENEMY_HEIGHT - ENEMY_HIT_HEIGHT) / 2.0f;
+
+        float enemyRight = enemyLeft + ENEMY_HIT_WIDTH;
+        float enemyBottom = enemyTop + ENEMY_HIT_HEIGHT;
+
+        if (playerRight > enemyLeft && playerLeft < enemyRight && playerBottom > enemyTop && playerTop < enemyBottom)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
 
 
 
@@ -238,7 +275,6 @@ bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY)
     float blockBottom = blockTop + MAP_CHIP_HEIGHT;
 
     float enemyLeft = enemyApos.x + (ENEMY_WIDTH - ENEMY_HIT_WIDTH) / 2.0f;
-
     float enemyTop = enemyApos.y + (ENEMY_HEIGHT - ENEMY_HIT_HEIGHT) / 2.0f;
 
     float enemyRight = enemyLeft + ENEMY_HIT_WIDTH;
@@ -344,8 +380,8 @@ bool CheckEnemyBBlockCollision(VECTOR enemyBpos, int mapX, int mapY)
     float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
     float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
 
-    float enemyLeft = enemyBpos.x + hitX;
-    float enemyTop = enemyBpos.y + hitY;
+    float enemyLeft = enemyBpos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + hitX;
+    float enemyTop = enemyBpos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0 +  hitY;
 
     float enemyRight = enemyLeft + ENEMY_B_HIT_WIDTH;
     float enemyBottom = enemyTop + ENEMY_B_HIT_HEIGHT;
@@ -364,30 +400,36 @@ float CheckEnemyBCollisionX(float nextX, float enemyBY, float currentX)
     float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
 
     int startX = (int)((nextX + hitX) / MAP_CHIP_WIDTH);
-    int endX = (int)((nextX + hitX + ENEMY_B_HIT_HEIGHT - 1) / MAP_CHIP_HEIGHT);
+    int endX = (int)((nextX + hitX + ENEMY_B_HIT_WIDTH - 1) / MAP_CHIP_WIDTH);
 
     int startY = (int)((enemyBY + hitY) / MAP_CHIP_HEIGHT);
-    int endY = (int)((enemyBY + hitY + ENEMY_HIT_HEIGHT - 1) / MAP_CHIP_HEIGHT);
+    int endY = (int)((enemyBY + hitY + ENEMY_B_HIT_HEIGHT - 1) / MAP_CHIP_HEIGHT);
 
     for (int y = startY; y <= endY; y++)
     {
         for (int x = startX; x <= endX; x++)
         {
-            if (!CheckEnemyBBlockCollision(VGet(nextX,enemyBY,0.0f),x,y))
+            if (!CheckEnemyBBlockCollision(
+                VGet(
+                    nextX - (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f,
+                    enemyBY - (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f,
+                    0.0f
+                ), x, y))
             {
                 continue;
             }
 
             if (nextX > currentX)
             {
-                return x *  MAP_CHIP_WIDTH - ENEMY_HIT_WIDTH - hitX;
+                return x * MAP_CHIP_WIDTH - ENEMY_B_HIT_WIDTH - hitX;
             }
-            else if(nextX < currentX)
+            else if (nextX < currentX)
             {
                 return (x + 1) * MAP_CHIP_WIDTH - hitX;
             }
         }
     }
+
     return nextX;
 }
 
@@ -396,11 +438,23 @@ float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
     float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
     float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
 
-    int startX = (int)((enemyBX + hitX) / MAP_CHIP_WIDTH);
-    int endX = (int)((enemyBX + hitX + ENEMY_B_HIT_WIDTH - 1) / MAP_CHIP_WIDTH);
+    // 実際の赤い四角の座標
+    float enemyLeft =
+        enemyBX + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + hitX;
 
-    int startY = (int)((nextY + hitY) / MAP_CHIP_HEIGHT);
-    int endY = (int)((nextY + hitY + ENEMY_B_HIT_HEIGHT - 0.001f) / MAP_CHIP_HEIGHT);
+    float enemyRight = enemyLeft + ENEMY_B_HIT_WIDTH;
+
+    float enemyTop =
+        nextY + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f + hitY;
+
+    float enemyBottom = enemyTop + ENEMY_B_HIT_HEIGHT;
+
+    // 赤い四角が重なる可能性のあるマスを調べる
+    int startX = (int)(enemyLeft / MAP_CHIP_WIDTH);
+    int endX = (int)((enemyRight - 0.001f) / MAP_CHIP_WIDTH);
+
+    int startY = (int)(enemyTop / MAP_CHIP_HEIGHT);
+    int endY = (int)((enemyBottom - 0.001f) / MAP_CHIP_HEIGHT);
 
     for (int y = startY; y <= endY; y++)
     {
@@ -412,13 +466,19 @@ float CheckEnemyBCollisionY(float nextY, float enemyBX, float currentY)
                 continue;
             }
 
+            // 下方向に衝突
             if (nextY > currentY)
             {
-                return y * MAP_CHIP_HEIGHT - ENEMY_B_HIT_HEIGHT - hitY;
+                return y * MAP_CHIP_HEIGHT
+                    - (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f
+                    - hitY - ENEMY_B_HIT_HEIGHT;
             }
+            // 上方向に衝突
             else if (nextY < currentY)
             {
-                return (y + 1) * MAP_CHIP_HEIGHT - hitY;
+                return (y + 1) * MAP_CHIP_HEIGHT
+                    - (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f
+                    - hitY;
             }
         }
     }

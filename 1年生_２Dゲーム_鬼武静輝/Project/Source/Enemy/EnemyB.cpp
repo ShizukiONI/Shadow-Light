@@ -32,10 +32,10 @@ void InitEnemyB()
         g_EnemyB[i].hp = ENEMY_B_MAX_HP;
         g_EnemyB[i].hitStopTimer = 0;
         g_EnemyB[i].isTurn = false;
-        g_EnemyB[i].active = false;
-        g_EnemyB[i].pos = VGet(0.0f, 0.0f, 0.0f);
         g_EnemyB[i].velocityX = 0.0f;
         g_EnemyB[i].velocityY = 0.0f;
+        g_EnemyB[i].active = false;
+        g_EnemyB[i].pos = VGet(0.0f, 0.0f, 0.0f);
         g_EnemyB[i].startY = 0.0f;
         g_EnemyB[i].floatTimer = 0.0f;
 
@@ -94,7 +94,6 @@ void LoadEnemyBMap()
 
     for (int i = 0; i < g_EnemyBMapCount; i++)
     {
-        g_EnemyB[i].isTurn = false;
         g_EnemyB[i].playAnim = ENEMY_B_ANIM_NONE;
 
         for (int j = 0; j < ENEMY_B_ANIM_MAX; j++)
@@ -118,31 +117,38 @@ void UpdateEnemyB()
 {
     for (int i = 0; i < g_EnemyBMapCount; i++)
     {
-        EnemyBdata* enemyB = &g_EnemyB[i];
-
-        if (!enemyB->active)continue;
-
-        float nextY = enemyB->pos.y
-            + enemyB->floatDirection.y * ENEMY_B_FLOAT_SPEED * 10.0f;
-
-        // 通常の浮遊範囲
-        float upperY = enemyB->startY - ENEMY_B_FLOAT_HEIGHT;
-        float lowerY = enemyB->startY + ENEMY_B_FLOAT_HEIGHT;
-
-        if (nextY < upperY || nextY > lowerY)
+        if (!g_EnemyB[i].active)
         {
-            enemyB->floatDirection.y *= -1.0f;
-
-            nextY = enemyB->pos.y
-                + enemyB->floatDirection.y * ENEMY_B_FLOAT_SPEED * 10.0f;
+            continue;
         }
 
+        EnemyBdata* enemyB = &g_EnemyB[i];
+
+        if (enemyB->hitStopTimer > 0)
+        {
+            enemyB->hitStopTimer--;
+            continue;
+        }
+
+        enemyB->floatTimer += ENEMY_B_FLOAT_SPEED * enemyB->floatDirection.y;
+
+        float nextY = enemyB->startY
+            + sinf(enemyB->floatTimer) * ENEMY_B_FLOAT_HEIGHT;
+
+        //// 通常の浮遊範囲
+        //float upperY = enemyB->startY - ENEMY_B_FLOAT_HEIGHT;
+        //float lowerY = enemyB->startY + ENEMY_B_FLOAT_HEIGHT;
+
+        //if (nextY < upperY || nextY > lowerY)
+        //{
+        //    enemyB->floatDirection.y *= -1.0f;
+
+        //    nextY = enemyB->pos.y
+        //        + enemyB->floatDirection.y * ENEMY_B_FLOAT_SPEED;
+        //}
+
         // ブロックとの衝突判定
-        float afterY = CheckEnemyBCollisionY(
-            nextY,
-            enemyB->pos.x,
-            enemyB->pos.y
-        );
+        float afterY = CheckEnemyBCollisionY(nextY,enemyB->pos.x,enemyB->pos.y);
 
         if (afterY != nextY)
         {
@@ -171,21 +177,20 @@ void DrawEnemyB()
         EnemyBAnimationType animType = enemyB->playAnim;
         AnimationData* animData = &g_EnemyB->animation[animType];
 
-        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + 28.0f;
-        float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f + 28.0f;
+        float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f;
+        float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f;
 
         DrawAnimation(animData, (drawX - camera.pos.x) * CAMERA_ZOOM,
                                 (drawY - camera.pos.y) * CAMERA_ZOOM,
-            enemyB->isTurn, false, CAMERA_ZOOM * (ENEMY_B_WIDTH / 128.0f), CAMERA_ZOOM * (ENEMY_B_HEIGHT / 128.0f));
+             enemyB->isTurn ,false, CAMERA_ZOOM * (ENEMY_B_WIDTH / 128.0f), CAMERA_ZOOM * (ENEMY_B_HEIGHT / 128.0f));
 
         // 当たり判定の位置とサイズ
         float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
         float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
 
         // 画面上の当たり判定の座標
-        float boxLeft = (enemyB->pos.x + hitX - camera.pos.x) * CAMERA_ZOOM;
-        float boxTop = (enemyB->pos.y + hitY - camera.pos.y) * CAMERA_ZOOM;
-
+        float boxLeft = (enemyB->pos.x +(MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + hitX - camera.pos.x) * CAMERA_ZOOM;
+        float boxTop = (enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f + hitY - camera.pos.y) * CAMERA_ZOOM;
         float boxRight = boxLeft + ENEMY_B_HIT_WIDTH * CAMERA_ZOOM;
         float boxBottom = boxTop + ENEMY_B_HIT_HEIGHT * CAMERA_ZOOM;
 

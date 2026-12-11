@@ -7,6 +7,8 @@ float CheckPlayerCollisionX(float nextX, float playerY);
 float CheckPlayerCollisionY(float nextY, float playerX);
 int CheckPlayerEnemyACollision();
 bool CheckPlayerAttackEnemyCollision(int enemyIndex);
+int CheckPlayerEnemyBCollision();
+
 
 //EnemyA
 bool CheckEnemyABlockCollision(VECTOR enemyApos, int mapX, int mapY);

@@ -5,14 +5,14 @@
 #define ENEMY_B_MAX (100)
 #define ENEMY_B_MAP_MAX (100)
 #define ENEMY_B_MAX_HP (2)
-#define ENEMY_B_SPEED (2.0f)
 #define ENEMY_B_WIDTH (80)
 #define ENEMY_B_HEIGHT (80)
-#define ENEMY_B_HIT_WIDTH (30)
-#define ENEMY_B_HIT_HEIGHT (30)
+#define ENEMY_B_HIT_WIDTH (25)
+#define ENEMY_B_HIT_HEIGHT (25)
 #define ENEMY_B_GRAVITY (0.5f)
-#define ENEMY_B_FLOAT_SPEED (0.05f)
-#define ENEMY_B_FLOAT_HEIGHT (120.0f)
+#define ENEMY_B_SPEED (2.0f)
+#define ENEMY_B_FLOAT_SPEED (0.01f)
+#define ENEMY_B_FLOAT_HEIGHT (50.0f)
 
 enum EnemyBAnimationType
 {
@@ -32,6 +32,7 @@ struct EnemyBdata
     VECTOR pos;
     float velocityX;
     float velocityY;
+
     float startY;
     float floatTimer;
     VECTOR floatDirection;
