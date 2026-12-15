@@ -28,6 +28,9 @@
     <Filter Include="Source\Enemy">
       <UniqueIdentifier>{b950acc7-8ff4-4d71-a4dd-d965b4c8ea04}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Bullet">
+      <UniqueIdentifier>{8ad83c9b-b3ef-463b-acb1-528d40e2510a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -66,6 +69,9 @@
     <ClCompile Include="Source\Enemy\EnemyB.cpp">
       <Filter>Source\Enemy</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Bullet\EnemyBBullet.cpp">
+      <Filter>Source\Bullet</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Map\MapChip.h">
@@ -103,6 +109,9 @@
     </ClInclude>
     <ClInclude Include="Source\Enemy\EnemyB.h">
       <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Bullet\EnemyBBullet.h">
+      <Filter>Source\Bullet</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
