@@ -149,13 +149,39 @@ void UpdateEnemyB()
 
         enemyB->pos.y = afterY;
 
+        PlayerData player = GetPlayer();
+
         VECTOR direction;
 
-        direction.x = g_PlayerData.pos.x - enemyB->pos.x;
-        direction.y = g_PlayerData.pos.y - enemyB->pos.y;
+        direction.x = player.pos.x - enemyB->pos.x;
+        direction.y = player.pos.y - enemyB->pos.y;
         direction.z = 0.0f;
 
         float distance = sqrtf(direction.x * direction.x +direction.y * direction.y);
+
+
+        if (distance <= ENEMY_B_DETECT_RANGE)
+        {
+            if (enemyB->attackTimer > 0)
+            {
+                enemyB->attackTimer--;
+            }
+            else
+            {
+                VECTOR startPos;
+                startPos.x = enemyB->pos.x + MAP_CHIP_WIDTH / 2.0f;
+                startPos.y = enemyB->pos.y + MAP_CHIP_HEIGHT / 2.0f;
+                startPos.z = 0.0f;
+
+                CreateEnemyBBullet(startPos, player.pos);
+
+                enemyB->attackTimer = ENEMY_B_ATTACK_INTERVAL;
+            }
+        }
+        else
+        {
+            enemyB->attackTimer = 0;
+        }
 
         UpdateEnemyBAnimation(i);
     }
