@@ -3,6 +3,7 @@
 #include "EnemyBBullet.h"
 #include "../Camera/Camera.h"
 #include "../Map/MapChip.h"
+#include "../Map/Block.h"
 
 EnemyBBulletData g_EnemyBBullet[ENEMY_B_BULLET_MAX];
 
@@ -42,6 +43,8 @@ void CreateEnemyBBullet(VECTOR startPos, VECTOR targetPos)
 
 void UpdateEnemyBBullet()
 {
+	BlockData* blocks = GetBlocks();
+
 	for (int i = 0; i < ENEMY_B_BULLET_MAX; i++)
 	{
 		if (!g_EnemyBBullet[i].active)
@@ -51,6 +54,37 @@ void UpdateEnemyBBullet()
 
 		g_EnemyBBullet[i].pos.x += g_EnemyBBullet[i].velocity.x;
 		g_EnemyBBullet[i].pos.y += g_EnemyBBullet[i].velocity.y;
+	
+		for (int j = 0; j < BLOCK_MAX; j++)
+		{
+			if (!blocks[j].active)
+			{
+				continue;
+			}
+
+			float bulletLeft = g_EnemyBBullet[i].pos.x;
+			float bulletTop = g_EnemyBBullet[i].pos.y;
+			float bulletRight = bulletLeft + ENEMY_B_BULLET_WIDTH;
+			float bulletBottom = bulletTop + ENEMY_B_BULLET_HEIGHT;
+			float blockLeft = blocks[j].pos.x;
+			float blockTop = blocks[j].pos.y;
+			float blockRight = blockLeft + MAP_CHIP_WIDTH;
+			float blockBottom = blockTop + MAP_CHIP_HEIGHT;
+
+			if (bulletRight > blockLeft &&
+				bulletLeft < blockRight &&
+				bulletBottom > blockTop &&
+				bulletTop < blockBottom)
+			{
+				g_EnemyBBullet[i].active = false;
+				break;
+			}
+		}
+
+		if (!g_EnemyBBullet[i].active)
+		{
+			continue;
+		}
 
 		if (g_EnemyBBullet[i].pos.x < 0 ||
 			g_EnemyBBullet[i].pos.x > MAP_CHIP_X_NUM * MAP_CHIP_WIDTH ||
