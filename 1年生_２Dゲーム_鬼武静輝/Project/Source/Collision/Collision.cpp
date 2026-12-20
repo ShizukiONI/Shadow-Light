@@ -3,6 +3,7 @@
 #include "../Player/Player.h"
 #include "../Enemy/EnemyA.h"
 #include "../Enemy/EnemyB.h"
+#include "../Bullet/EnemyBBullet.h"
 #include "../Map/MapParameter.h"
 #include "../Map/MapChip.h"
 #include "../World/World.h"
@@ -240,6 +241,42 @@ int CheckPlayerEnemyBCollision()
         float enemyBottom = enemyTop + ENEMY_HIT_HEIGHT;
 
         if (playerRight > enemyLeft && playerLeft < enemyRight && playerBottom > enemyTop && playerTop < enemyBottom)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int CheckPlayerEnemyBBulletCollision()
+{
+    PlayerData player = GetPlayer();
+
+    if (!player.active)
+    {
+        return -1;
+    }
+
+    float playerLeft = player.pos.x + (PLAYER_WIDTH - PLAYER_HIT_WIDTH) / 2.0f;
+    float playerTop = player.pos.y + 8.0f + (PLAYER_HEIGHT - PLAYER_HIT_HEIGHT) / 2.0f;
+    float playerRight = playerLeft + PLAYER_HIT_WIDTH;
+    float playerBottom = playerTop + PLAYER_HIT_HEIGHT;
+
+    for (int i = 0; i < ENEMY_B_BULLET_MAX; i++)
+    {
+        if (!g_EnemyBBullet[i].active)
+        {
+            continue;
+        }
+
+        float bulletLeft = g_EnemyBBullet[i].pos.x;
+        float bulletTop = g_EnemyBBullet[i].pos.y;
+        float bulletRight = bulletLeft + ENEMY_B_BULLET_WIDTH;
+        float bulletBottom = bulletTop + ENEMY_B_BULLET_HEIGHT;
+
+        if (playerRight > bulletLeft && playerLeft < bulletRight &&
+            playerBottom > bulletTop && playerTop < bulletBottom)
         {
             return i;
         }

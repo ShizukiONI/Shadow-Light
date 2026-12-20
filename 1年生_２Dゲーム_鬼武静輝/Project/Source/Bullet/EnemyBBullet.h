@@ -18,3 +18,4 @@ void CreateEnemyBBullet(VECTOR startPos, VECTOR targetPos);
 void UpdateEnemyBBullet();
 void DrawEnemyBBullet();
 
+extern EnemyBBulletData g_EnemyBBullet[ENEMY_B_BULLET_MAX];

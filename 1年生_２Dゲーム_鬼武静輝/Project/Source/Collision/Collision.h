@@ -8,6 +8,7 @@ float CheckPlayerCollisionY(float nextY, float playerX);
 int CheckPlayerEnemyACollision();
 bool CheckPlayerAttackEnemyCollision(int enemyIndex);
 int CheckPlayerEnemyBCollision();
+int CheckPlayerEnemyBBulletCollision();
 
 
 //EnemyA
