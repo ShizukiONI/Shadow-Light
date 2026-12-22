@@ -13,7 +13,7 @@
 #define ENEMY_B_SPEED (2.0f)
 #define ENEMY_B_FLOAT_SPEED (0.01f)
 #define ENEMY_B_FLOAT_HEIGHT (50.0f)
-#define ENEMY_B_DETECT_RANGE (300.0f)
+#define ENEMY_B_DETECT_RANGE (75.0f)
 #define ENEMY_B_ATTACK_INTERVAL (120)
 
 enum EnemyBAnimationType

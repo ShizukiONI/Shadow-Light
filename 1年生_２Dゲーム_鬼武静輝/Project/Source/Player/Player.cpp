@@ -372,6 +372,7 @@ void UpdatePlayer()
         g_PlayerData.moveY = PLAYER_KNOCKBACK_Y;
     }
 
+
     UpdatePlayerAnimation();
 }
 

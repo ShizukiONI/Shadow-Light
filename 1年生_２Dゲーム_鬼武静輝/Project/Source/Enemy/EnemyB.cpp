@@ -63,8 +63,8 @@ void LoadEnemyB()
     g_EnemyB->animation[ENEMY_B_ANIM_MOVE].invertedhandle = LoadGraph("Data/Enemy/EnemyB/EnemyB_EnemyB_Move.png");
     GraphFilter(g_EnemyB->animation[ENEMY_B_ANIM_MOVE].invertedhandle, DX_GRAPH_FILTER_INVERT);
 
-    g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].handle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack.png");
-    g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].invertedhandle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack.png");
+    g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].handle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack1.png");
+    g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].invertedhandle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack1.png");
     GraphFilter(g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].invertedhandle, DX_GRAPH_FILTER_INVERT);
 }
 
@@ -175,6 +175,8 @@ void UpdateEnemyB()
 
                 CreateEnemyBBullet(startPos, player.pos);
 
+                enemyB->playAnim = ENEMY_B_ANIM_ATTACK;
+
                 enemyB->attackTimer = ENEMY_B_ATTACK_INTERVAL;
             }
         }
@@ -199,6 +201,22 @@ void DrawEnemyB()
         {
             continue;
         }
+
+        // 索敵範囲の中心座標（画面座標）
+        float detectX = (enemyB->pos.x + MAP_CHIP_WIDTH / 2.0f - camera.pos.x) * CAMERA_ZOOM;
+        float detectY = (enemyB->pos.y + MAP_CHIP_HEIGHT / 2.0f - camera.pos.y) * CAMERA_ZOOM;
+
+        // 索敵範囲を四角で表示
+        float detectSize = ENEMY_B_DETECT_RANGE * CAMERA_ZOOM;
+
+        DrawBox(
+            (int)(detectX - detectSize),
+            (int)(detectY - detectSize),
+            (int)(detectX + detectSize),
+            (int)(detectY + detectSize),
+            GetColor(0, 255, 0),
+            FALSE
+        );
 
         EnemyBAnimationType animType = enemyB->playAnim;
         AnimationData* animData = &g_EnemyB->animation[animType];
@@ -243,9 +261,16 @@ void StartEnemyBAnimation(int enemyIndex, EnemyBAnimationType anim)
 
     const EnemyBAnimationParam* param = &ENEMY_B_ANIM_PARAM[anim];
 
+    bool isLoop = true;
+
+    if (anim == ENEMY_B_ANIM_ATTACK)
+    {
+        isLoop = false;
+    }
+
     StartAnimation(animData, enemyB->pos.x, enemyB->pos.y,
         param->interval, param->frameNum,
-        param->frameWidth, param->frameHeight, true);
+        param->frameWidth, param->frameHeight, isLoop);
 
     animData->columNum = 3;
 }
@@ -261,5 +286,10 @@ void UpdateEnemyBAnimation(int enemyIndex)
         AnimationData* animData = &enemyB->animation[animType];
 
         UpdateAnimation(animData);
+
+        if (animType == ENEMY_B_ANIM_ATTACK && !animData->active)
+        {
+            StartEnemyBAnimation(enemyIndex, ENEMY_B_ANIM_IDLE);
+        }
     }
 }
