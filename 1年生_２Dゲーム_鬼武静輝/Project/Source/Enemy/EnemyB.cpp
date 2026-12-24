@@ -66,6 +66,18 @@ void LoadEnemyB()
     g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].handle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack1.png");
     g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].invertedhandle = LoadGraph("Data/Enemy/EnemyB/EnemyB_Attack1.png");
     GraphFilter(g_EnemyB->animation[ENEMY_B_ANIM_ATTACK].invertedhandle, DX_GRAPH_FILTER_INVERT);
+
+    for (int i = 1; i < g_EnemyBMapCount; i++)
+    {
+        for (int j = 0; j < ENEMY_B_ANIM_MAX; j++)
+        {
+            g_EnemyB[i].animation[j].handle =
+                g_EnemyB[0].animation[j].handle;
+
+            g_EnemyB[i].animation[j].invertedhandle =
+                g_EnemyB[0].animation[j].invertedhandle;
+        }
+    }
 }
 
 void LoadEnemyBMap()
@@ -175,7 +187,9 @@ void UpdateEnemyB()
 
                 CreateEnemyBBullet(startPos, player.pos);
 
-                enemyB->playAnim = ENEMY_B_ANIM_ATTACK;
+               /* enemyB->playAnim = ENEMY_B_ANIM_ATTACK;*/
+
+                StartEnemyBAnimation(i, ENEMY_B_ANIM_ATTACK);
 
                 enemyB->attackTimer = ENEMY_B_ATTACK_INTERVAL;
             }
@@ -183,6 +197,8 @@ void UpdateEnemyB()
         else
         {
             enemyB->attackTimer = 0;
+
+            StartEnemyBAnimation(i, ENEMY_B_ANIM_IDLE);
         }
 
         UpdateEnemyBAnimation(i);
@@ -219,10 +235,23 @@ void DrawEnemyB()
         );
 
         EnemyBAnimationType animType = enemyB->playAnim;
-        AnimationData* animData = &g_EnemyB->animation[animType];
+
+        AnimationData* animData = &enemyB->animation[animType];
 
         float drawX = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f;
         float drawY = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f;
+
+        if (animType == ENEMY_B_ANIM_ATTACK)
+        {
+            DrawFormatString(
+                20, 60,
+                GetColor(255, 255, 0),
+                "Handle:%d Frame:%d Active:%d",
+                animData->handle,
+                animData->nowFrame,
+                animData->active
+            );
+        }
 
         DrawAnimation(animData, (drawX - camera.pos.x) * CAMERA_ZOOM,
                                 (drawY - camera.pos.y) * CAMERA_ZOOM,
