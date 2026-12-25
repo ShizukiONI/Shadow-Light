@@ -9,6 +9,7 @@ int CheckPlayerEnemyACollision();
 bool CheckPlayerAttackEnemyCollision(int enemyIndex);
 int CheckPlayerEnemyBCollision();
 int CheckPlayerEnemyBBulletCollision();
+bool CheckPlayerAttackEnemyBCollision(int enemyIndex);
 
 
 //EnemyA

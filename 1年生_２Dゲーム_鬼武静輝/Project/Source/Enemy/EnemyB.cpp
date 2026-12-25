@@ -180,16 +180,16 @@ void UpdateEnemyB()
             }
             else
             {
-                VECTOR startPos;
+               /* VECTOR startPos;
                 startPos.x = enemyB->pos.x + MAP_CHIP_WIDTH / 2.0f;
                 startPos.y = enemyB->pos.y + MAP_CHIP_HEIGHT / 2.0f;
                 startPos.z = 0.0f;
 
-                CreateEnemyBBullet(startPos, player.pos);
-
-               /* enemyB->playAnim = ENEMY_B_ANIM_ATTACK;*/
+                CreateEnemyBBullet(startPos, player.pos);*/
 
                 StartEnemyBAnimation(i, ENEMY_B_ANIM_ATTACK);
+
+                enemyB->isBulletFired = false;
 
                 enemyB->attackTimer = ENEMY_B_ATTACK_INTERVAL;
             }
@@ -257,6 +257,11 @@ void DrawEnemyB()
                                 (drawY - camera.pos.y) * CAMERA_ZOOM,
              enemyB->isTurn ,false, CAMERA_ZOOM * (ENEMY_B_WIDTH / 128.0f), CAMERA_ZOOM * (ENEMY_B_HEIGHT / 128.0f));
 
+        float hpX = (drawX - camera.pos.x) * CAMERA_ZOOM;
+        float hpY = (drawY - camera.pos.y) * CAMERA_ZOOM;
+
+        DrawFormatString((int)hpX + 50, (int)hpY + 22, GetColor(255, 0, 0), "HP:%d", enemyB->hp);
+        
         // 当たり判定の位置とサイズ
         float hitX = (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
         float hitY = (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
@@ -315,6 +320,23 @@ void UpdateEnemyBAnimation(int enemyIndex)
         AnimationData* animData = &enemyB->animation[animType];
 
         UpdateAnimation(animData);
+
+        // 攻撃アニメーションの5コマ目で弾を発射
+        if (animType == ENEMY_B_ANIM_ATTACK
+            && animData->nowFrame == 2
+            && !enemyB->isBulletFired)
+        {
+            PlayerData player = GetPlayer();
+
+            VECTOR startPos;
+            startPos.x = enemyB->pos.x + MAP_CHIP_WIDTH / 2.0f;
+            startPos.y = enemyB->pos.y + MAP_CHIP_HEIGHT / 2.0f;
+            startPos.z = 0.0f;
+
+            CreateEnemyBBullet(startPos, player.pos);
+
+            enemyB->isBulletFired = true;
+        }
 
         if (animType == ENEMY_B_ANIM_ATTACK && !animData->active)
         {
