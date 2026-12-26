@@ -285,6 +285,46 @@ int CheckPlayerEnemyBBulletCollision()
     return -1;
 }
 
+bool CheckPlayerAttackEnemyBCollision(int enemyBIndex)
+{
+    PlayerData player = GetPlayer();
+
+    if (!player.active || enemyBIndex < 0 || enemyBIndex >= g_EnemyBMapCount)
+    {
+        return false;
+    }
+
+    EnemyBdata* enemyB = &g_EnemyB[enemyBIndex];
+
+    if (!enemyB->active)
+    {
+        return false;
+    }
+
+    float playerLeft = player.pos.x + (PLAYER_WIDTH - PLAYER_HIT_WIDTH) / 2.0f;
+    float playerTop = player.pos.y + 8.0f + (PLAYER_HEIGHT - PLAYER_HIT_HEIGHT) / 2.f;
+    float playerRight = playerLeft + PLAYER_HIT_WIDTH;
+    float playerBottom = playerTop + PLAYER_HIT_HEIGHT;
+    
+    float attackLeft = 0.0f;
+    float attackRight = 0.0f;
+
+    if (player.isTurn)
+    {
+        attackLeft = playerLeft - PLAYER_ATTACK_RANGE;
+        attackRight = playerLeft;
+    }
+    else
+    {
+        attackRight = playerRight + PLAYER_ATTACK_RANGE;
+    }
+
+    float enemyLeft = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
+
+
+    return false;
+}
+
 
 
 
