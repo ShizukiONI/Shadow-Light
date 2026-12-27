@@ -253,6 +253,25 @@ void StepPlayer()
         }
     }
 
+    if (g_PlayerData.isAttack && !g_PlayerData.isAttackHit)
+    {
+        for (int i = 0; i < g_EnemyBMapCount; i++)
+        {
+            if (CheckPlayerAttackEnemyBCollision(i))
+            {
+                g_EnemyB[i].hp -= PLAYER_ATTACK_POWER;
+
+                if (g_EnemyB[i].hp <= 0)
+                {
+                    g_EnemyB[i].active = false;
+                }
+
+                g_PlayerData.isAttackHit = true;
+                break;
+            }
+        }
+    }
+
     //攻撃タイマー
     if (g_PlayerData.attackTimer > 0)
     {

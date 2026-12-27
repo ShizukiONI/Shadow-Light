@@ -320,9 +320,11 @@ bool CheckPlayerAttackEnemyBCollision(int enemyBIndex)
     }
 
     float enemyLeft = enemyB->pos.x + (MAP_CHIP_WIDTH - ENEMY_B_WIDTH) / 2.0f + (ENEMY_B_WIDTH - ENEMY_B_HIT_WIDTH) / 2.0f;
-
-
-    return false;
+    float enemyTop = enemyB->pos.y + (MAP_CHIP_HEIGHT - ENEMY_B_HEIGHT) / 2.0f + (ENEMY_B_HEIGHT - ENEMY_B_HIT_HEIGHT) / 2.0f;
+    float enemyRight = enemyLeft + ENEMY_B_HIT_WIDTH;
+    float enemyBottom = enemyTop + ENEMY_B_HIT_HEIGHT;
+    
+    return attackRight > enemyLeft && attackLeft < enemyRight && playerBottom > enemyTop && playerTop < enemyBottom;
 }
 
 
