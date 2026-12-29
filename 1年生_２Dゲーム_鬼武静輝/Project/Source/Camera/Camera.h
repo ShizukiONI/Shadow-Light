@@ -15,6 +15,8 @@ extern CameraData g_CameraData;
 // 初期化
 void InitCamera();
 
+void ResetCamera();
+
 // 更新
 void StepCamera();
 

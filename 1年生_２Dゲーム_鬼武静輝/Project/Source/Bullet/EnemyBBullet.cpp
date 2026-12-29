@@ -17,6 +17,16 @@ void InitEnemyBBullet()
 	}
 }
 
+void ResetEnemyBBullet()
+{
+	for (int i = 0; i < ENEMY_B_BULLET_MAX; i++)
+	{
+		g_EnemyBBullet[i].active = false;
+		g_EnemyBBullet[i].pos = VGet(0.0f, 0.0f, 0.0f);
+		g_EnemyBBullet[i].velocity = VGet(0.0f, 0.0f, 0.0f);
+	}
+}
+
 void CreateEnemyBBullet(VECTOR startPos, VECTOR targetPos)
 {
 	for (int i = 0; i < ENEMY_B_BULLET_MAX; i++)

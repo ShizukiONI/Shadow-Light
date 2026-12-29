@@ -32,6 +32,7 @@ struct  EnemyData
 	bool active;
 
 	VECTOR pos;
+	VECTOR startPos;
 	float velocityX;
 	float velocityY;
 	
@@ -51,6 +52,7 @@ void InitEnemy();
 void LoadEnemy();
 void LoadEnemyMap();
 void StartEnemy();
+void ResetEnemy();
 void UpdateEnemy();
 void DrawEnemy();
 void FinEnemy();

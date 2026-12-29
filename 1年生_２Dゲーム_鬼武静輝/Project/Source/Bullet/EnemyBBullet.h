@@ -14,6 +14,7 @@ struct  EnemyBBulletData
 };
 
 void InitEnemyBBullet();
+void ResetEnemyBBullet();
 void CreateEnemyBBullet(VECTOR startPos, VECTOR targetPos);
 void UpdateEnemyBBullet();
 void DrawEnemyBBullet();

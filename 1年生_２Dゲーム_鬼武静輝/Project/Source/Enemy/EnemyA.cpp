@@ -49,7 +49,7 @@ void LoadEnemyMap()
 			if (map == 3 && g_EnemyMapCount < ENEMY_MAX)
 			{
 				g_Enemy[g_EnemyMapCount].pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
-
+				g_Enemy[g_EnemyMapCount].startPos = g_Enemy[g_EnemyMapCount].pos;
 				g_Enemy[g_EnemyMapCount].active = true;
 				g_Enemy[g_EnemyMapCount].hp = ENEMY_MAX_HP;
 				g_Enemy[g_EnemyMapCount].hitStopTimer = 0;
@@ -92,6 +92,24 @@ void StartEnemy()
 {
 	for (int i = 0; i < g_EnemyMapCount; i++)
 	{
+		StartEnemyAnimation(i, ENEMY_ANIM_RUN);
+	}
+}
+
+void ResetEnemy()
+{
+	for (int i = 0; i < g_EnemyMapCount; i++)
+	{
+		g_Enemy[i].active = true;
+		g_Enemy[i].pos = g_Enemy[i].startPos;
+
+		g_Enemy[i].velocityX = 0.0f;
+		g_Enemy[i].velocityY = 0.0f;
+
+		g_Enemy[i].hp = ENEMY_MAX_HP;
+		g_Enemy[i].hitStopTimer = 0;
+		g_Enemy[i].isTurn = false;
+
 		StartEnemyAnimation(i, ENEMY_ANIM_RUN);
 	}
 }

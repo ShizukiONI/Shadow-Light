@@ -34,6 +34,7 @@ struct EnemyBdata
     bool isTurn;
     bool active;
     VECTOR pos;
+    VECTOR startPos;
     float velocityX;
     float velocityY;
 
@@ -52,6 +53,7 @@ void InitEnemyB();
 void LoadEnemyB();
 void LoadEnemyBMap();
 void StartEnemyB();
+void ResetEnemyB();
 void UpdateEnemyB();
 void DrawEnemyB();
 void FinEnemyB();

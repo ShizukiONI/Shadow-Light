@@ -104,6 +104,34 @@ void StartPlayer()
 
 }
 
+void ResetPlayer()
+{
+    g_PlayerData.active = true;
+    g_PlayerData.isTurn = false;
+    g_PlayerData.isAir = true;
+
+    g_PlayerData.pos = VGet(PLAYER_DEFAULT_POS_X, PLAYER_DEFAULT_POS_Y, 0.0f);
+
+    g_PlayerData.moveX = 0.0f;
+    g_PlayerData.moveY = 0.0f;
+    g_PlayerData.speed = 5.0f;
+
+    g_PlayerData.hp = PLAYER_MAX_HP;
+
+    g_PlayerData.isAttack = false;
+    g_PlayerData.isAttackHit = false;
+    g_PlayerData.attackTimer = 0;
+    g_PlayerData.attackcoolTimer = 0;
+
+    g_PlayerData.isKnockback = false;
+    g_PlayerData.knockbackX = 0.0f;
+    g_PlayerData.knockbackY = 0.0f;
+
+    g_PlayerData.playAnim = PLAYER_ANIM_NONE;
+
+    StartPlayerAnimation(PLAYER_ANIM_IDLE);
+}
+
 void StepPlayer()
 {
     // 左右移動

@@ -17,6 +17,7 @@ extern int g_WorldAfterScreen;
 extern float g_WorldEffectX;
 
 void InitWorld();
+void ResetWorld();
 void ChangeWorld();
 void UpdateWorld();
 void UpdateWorldEffect();

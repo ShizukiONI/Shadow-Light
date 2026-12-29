@@ -75,6 +75,30 @@ void DrawWorldTransition()
     }
 }
 
+void DrawGameOver(int gameOverSelect)
+{
+    DrawBox(0, 0, 1280, 720, GetColor(0, 0, 0), TRUE);
+
+    DrawString(520, 280, "GAMEOVER", GetColor(255, 255, 255));
+
+    int retryColor = GetColor(255, 255, 255);
+
+    int titleColor = GetColor(255, 255, 255);
+
+    if (gameOverSelect == 0)
+    {
+        retryColor = GetColor(255, 255, 0);
+    }
+    else
+    {
+        titleColor = GetColor(255, 255, 0);
+    }
+
+    DrawString(560, 400,"RETRY",retryColor);
+
+    DrawString(560, 450,"TITLE",titleColor);
+}
+
 //プログラムの初めはWinMainから始まります
 int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _In_ LPSTR lpCmdLine, _In_ int nShowCmd)
 {
@@ -108,25 +132,83 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
 
     SetDrawScreen(DX_SCREEN_BACK);
 
+    bool isGameOver = false;
+
+    int gameOverSelect = 0;
+
     while (ProcessMessage() >= 0)
     {
         ClearDrawScreen();
 
-        UpdateInput();
-        UpdatePlayer();
-        UpdateEnemy();
-        UpdateEnemyB();
-        UpdateEnemyBBullet();
-        UpdateWorld();
-        UpdateWorldEffect();
-        StepCamera();
+        if (isGameOver)
+        {
+            if (CheckHitKey(KEY_INPUT_UP))
+            {
+                gameOverSelect = 0;
+            }
+
+            if (CheckHitKey(KEY_INPUT_DOWN))
+            {
+                gameOverSelect = -1;
+            }
+
+            if (CheckHitKey(KEY_INPUT_RETURN))
+            {
+                if (gameOverSelect == 0)
+                {
+                    ResetPlayer();
+                    ResetEnemy();
+                    ResetEnemyB();
+                    ResetEnemyBBullet();
+                    ResetWorld();
+                    ResetCamera();
+
+                    isGameOver = false;
+                    gameOverSelect = 0;
+                }
+                else if(gameOverSelect ==1)
+                {
+
+                }
+            }
+        }
+
+        if (!isGameOver)
+        {
+            UpdateInput();
+            UpdatePlayer();
+
+            PlayerData player = GetPlayer();
+
+            if (player.hp <= 0)
+            {
+                isGameOver = true;
+            }
+
+            if (!isGameOver)
+            {
+                UpdateEnemy();
+                UpdateEnemyB();
+                UpdateEnemyBBullet();
+                UpdateWorld();
+                UpdateWorldEffect();
+                StepCamera();
+            }
+        }
 
         if (CheckHitKey(KEY_INPUT_ESCAPE))
         {
             break;
         }
 
-        DrawWorldTransition();
+        if (isGameOver)
+        {
+            DrawGameOver(gameOverSelect);
+        }
+        else
+        {
+            DrawWorldTransition();
+        }
 
         ScreenFlip();
     }

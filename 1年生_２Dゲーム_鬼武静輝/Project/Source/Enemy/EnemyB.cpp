@@ -99,6 +99,7 @@ void LoadEnemyBMap()
                 g_EnemyB[g_EnemyBMapCount].hitStopTimer = 0;
                 g_EnemyB[g_EnemyBMapCount].active = true;
                 g_EnemyB[g_EnemyBMapCount].pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
+                g_EnemyB[g_EnemyBMapCount].startPos = g_EnemyB[g_EnemyBMapCount].pos;
                 g_EnemyB[g_EnemyBMapCount].startY = g_EnemyB[g_EnemyBMapCount].pos.y;
                 g_EnemyB[g_EnemyBMapCount].floatDirection = VGet(0.0f, 1.0f, 0.0f);
 
@@ -124,6 +125,31 @@ void StartEnemyB()
 {
     for (int i = 0; i < g_EnemyBMapCount; i++)
     {
+        StartEnemyBAnimation(i, ENEMY_B_ANIM_IDLE);
+    }
+}
+
+void ResetEnemyB()
+{
+    for (int i = 0; i < g_EnemyBMapCount; i++)
+    {
+        g_EnemyB[i].active = true;
+        g_EnemyB[i].pos = g_EnemyB[i].startPos;
+
+        g_EnemyB[i].hp = ENEMY_B_MAX_HP;
+        g_EnemyB[i].hitStopTimer = 0;
+        g_EnemyB[i].attackTimer = 0;
+
+        g_EnemyB[i].isTurn = false;
+        g_EnemyB[i].velocityX = 0.0f;
+        g_EnemyB[i].velocityY = 0.0f;
+
+        g_EnemyB[i].startY = g_EnemyB[i].startPos.y;
+        g_EnemyB[i].floatTimer = 0.0f;
+        g_EnemyB[i].floatDirection = VGet(0.0f, 1.0f, 0.0f);
+
+        g_EnemyB[i].isBulletFired = false;
+
         StartEnemyBAnimation(i, ENEMY_B_ANIM_IDLE);
     }
 }

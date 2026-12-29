@@ -27,6 +27,17 @@ void InitWorld()
 	g_WorldAfterScreen = MakeScreen(1280, 720, TRUE);
 }
 
+void ResetWorld()
+{
+	g_WorldType = WORLD_LIGHT;
+
+	g_WorldBeforeEffect = WORLD_LIGHT;
+	g_WorldAfterEffect = WORLD_SHADOW;
+
+	g_WorldEffectTimer = 0;
+	g_WorldEffectX = 0.0f;
+}
+
 //世界の切り替え
 void ChangeWorld()
 {

@@ -60,6 +60,7 @@ struct PlayerData
 void InitPlayer();
 void LoadPlayer();
 void StartPlayer();
+void ResetPlayer();
 void StepPlayer();
 void UpdatePlayer();
 void DrawPlayer();

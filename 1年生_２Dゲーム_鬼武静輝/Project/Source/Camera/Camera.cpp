@@ -12,6 +12,11 @@ void InitCamera()
     g_CameraData.pos = VGet(0.0f, 0.0f, 0.0f);
 }
 
+void ResetCamera()
+{
+    g_CameraData.pos = VGet(0.0f, 0.0f, 0.0f);
+}
+
 // カメラ更新
 void StepCamera()
 {
