@@ -84,7 +84,7 @@ void LoadEnemyBMap()
 {
     FILE* fp;
 
-    if (fopen_s(&fp, "Data/Map/LightMap.bin", "rb") != 0)return;
+    if (fopen_s(&fp, "Data/Map/Stage1/LightMap.bin", "rb") != 0)return;
 
     g_EnemyBMapCount = 0;
 

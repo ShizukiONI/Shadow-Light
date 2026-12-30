@@ -7,6 +7,8 @@
 // キャラクターの周囲何マスまでチェックするか
 #define CHECK_ROUND_NUM (2)
 
+int g_CurrentStage = 1;
+
 void InitMap()
 {
 }

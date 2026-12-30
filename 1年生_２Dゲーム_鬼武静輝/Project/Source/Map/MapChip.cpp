@@ -1,23 +1,25 @@
 ﻿#include "MapChip.h"
 #include "DxLib.h"
-//#include "../GameSetting/GameSetting.h"
 #include "MapParameter.h"
 #include "Block.h"
+#include "MapManager.h"
 
 MapChipData g_MapChip[WORLD_MAX][MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
 void LoadMapChipData(WorldType world)
 {
 	FILE* fp;
-	const char* filePath;
+
+	char filePath[128];
+	const char* stageFolder = (g_CurrentStage == 1) ? "Stage1" : "Stage2";
 
 	if (world == WORLD_LIGHT)
 	{
-		filePath = "Data/Map/LightMap.bin";
+		sprintf_s(filePath, sizeof(filePath), "Data/Map/%s/LightMap.bin", stageFolder);
 	}
 	else
 	{
-		filePath = "Data/Map/ShadowMap.bin";
+		sprintf_s(filePath, sizeof(filePath), "Data/Map/%s/ShadowMap.bin", stageFolder);
 	}
 
 	if (fopen_s(&fp, filePath, "rb") != 0)return;
