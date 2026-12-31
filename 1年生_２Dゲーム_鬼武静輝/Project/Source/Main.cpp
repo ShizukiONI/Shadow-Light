@@ -1,5 +1,7 @@
 ﻿#include"DxLib.h" 
 #include "Map/MapManager.h"
+#include "GameOver/GameOver.h"
+#include "GameClear/GameClear.h"
 #include "../Source/Map/Block.h"
 #include "Input/Input.h"
 #include "../Source/Enemy/EnemyA.h"
@@ -75,30 +77,6 @@ void DrawWorldTransition()
     }
 }
 
-void DrawGameOver(int gameOverSelect)
-{
-    DrawBox(0, 0, 1280, 720, GetColor(0, 0, 0), TRUE);
-
-    DrawString(520, 280, "GAMEOVER", GetColor(255, 255, 255));
-
-    int retryColor = GetColor(255, 255, 255);
-
-    int titleColor = GetColor(255, 255, 255);
-
-    if (gameOverSelect == 0)
-    {
-        retryColor = GetColor(255, 255, 0);
-    }
-    else
-    {
-        titleColor = GetColor(255, 255, 0);
-    }
-
-    DrawString(560, 400,"RETRY",retryColor);
-
-    DrawString(560, 450,"TITLE",titleColor);
-}
-
 //プログラムの初めはWinMainから始まります
 int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _In_ LPSTR lpCmdLine, _In_ int nShowCmd)
 {
@@ -149,7 +127,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
 
             if (CheckHitKey(KEY_INPUT_DOWN))
             {
-                gameOverSelect = -1;
+                gameOverSelect = 1;
             }
 
             if (CheckHitKey(KEY_INPUT_RETURN))
@@ -168,7 +146,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
                 }
                 else if(gameOverSelect ==1)
                 {
-
+                    isGameOver = false;
                 }
             }
         }

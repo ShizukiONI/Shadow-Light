@@ -8,6 +8,7 @@
 #define CHECK_ROUND_NUM (2)
 
 int g_CurrentStage = 1;
+int g_MaxUnlockedStage = 1;
 
 void InitMap()
 {

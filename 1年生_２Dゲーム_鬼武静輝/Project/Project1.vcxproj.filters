@@ -31,6 +31,12 @@
     <Filter Include="Source\Bullet">
       <UniqueIdentifier>{8ad83c9b-b3ef-463b-acb1-528d40e2510a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\GameOver">
+      <UniqueIdentifier>{2c46657d-4b18-4821-ac81-5d52d85e531d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\GameClear">
+      <UniqueIdentifier>{52f6bfcb-87e5-4fc7-8162-c2a628f34ab1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -72,6 +78,15 @@
     <ClCompile Include="Source\Bullet\EnemyBBullet.cpp">
       <Filter>Source\Bullet</Filter>
     </ClCompile>
+    <ClCompile Include="Source\GameOver\GameOver.cpp">
+      <Filter>Source\GameOver</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\GameClear\GameClear.cpp">
+      <Filter>Source\GameClear</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Map\MapSelect.cpp">
+      <Filter>Source\Map</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Map\MapChip.h">
@@ -112,6 +127,15 @@
     </ClInclude>
     <ClInclude Include="Source\Bullet\EnemyBBullet.h">
       <Filter>Source\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\GameOver\GameOver.h">
+      <Filter>Source\GameOver</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\GameClear\GameClear.h">
+      <Filter>Source\GameClear</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Map\MapSelect.h">
+      <Filter>Source\Map</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
