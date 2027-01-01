@@ -1,6 +1,7 @@
 ﻿#include "EnemyA.h"
 #include "../Camera/Camera.h"
 #include "../Map/MapChip.h"
+#include "../Map/MapManager.h"
 #include "../Collision/Collision.h"
 
 EnemyData g_Enemy[ENEMY_MAX];

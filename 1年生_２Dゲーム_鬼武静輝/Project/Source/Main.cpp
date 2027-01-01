@@ -1,5 +1,6 @@
 ﻿#include"DxLib.h" 
 #include "Map/MapManager.h"
+#include "Map/MapSelect.h"
 #include "GameOver/GameOver.h"
 #include "GameClear/GameClear.h"
 #include "../Source/Map/Block.h"
@@ -111,8 +112,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
     SetDrawScreen(DX_SCREEN_BACK);
 
     bool isGameOver = false;
-
     int gameOverSelect = 0;
+
+    bool isGameClear = false;
 
     while (ProcessMessage() >= 0)
     {
@@ -140,7 +142,15 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
             }
         }
 
-        if (!isGameOver)
+        if (isGameClear)
+        {
+            if (UpdateGameClear())
+            {
+                isGameClear = false;
+            }
+        }
+
+        if (!isGameOver && !isGameClear)
         {
             UpdateInput();
             UpdatePlayer();
@@ -171,6 +181,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
         if (isGameOver)
         {
             DrawGameOver(gameOverSelect);
+        }
+        else if (isGameClear)
+        {
+            DrawGameClear();
         }
         else
         {
