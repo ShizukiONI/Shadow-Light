@@ -1,6 +1,26 @@
 #include "DxLib.h"
 #include "GameOver.h"
 
+int UpdateGameOver(int* gameOverSelect)
+{
+    if (CheckHitKey(KEY_INPUT_UP))
+    {
+        *gameOverSelect = 0;
+    }
+
+    if (CheckHitKey(KEY_INPUT_DOWN))
+    {
+        *gameOverSelect = 1;
+    }
+
+    if (CheckHitKey(KEY_INPUT_RETURN))
+    {
+        return *gameOverSelect;
+    }
+
+    return -1;
+}
+
 void DrawGameOver(int gameOverSelect)
 {
     DrawBox(0, 0, 1280, 720, GetColor(0, 0, 0), TRUE);
@@ -21,5 +41,6 @@ void DrawGameOver(int gameOverSelect)
     }
 
     DrawString(560, 400, "RETRY", retryColor);
+
     DrawString(560, 450, "MAP SELECT", mapSelectColor);
 }

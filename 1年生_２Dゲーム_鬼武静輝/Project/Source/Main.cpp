@@ -120,34 +120,23 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstamce, _
 
         if (isGameOver)
         {
-            if (CheckHitKey(KEY_INPUT_UP))
+            int selectResult = UpdateGameOver(&gameOverSelect);
+
+            if (selectResult == 0)
             {
+                ResetPlayer();
+                ResetEnemy();
+                ResetEnemyB();
+                ResetEnemyBBullet();
+                ResetWorld();
+                ResetCamera();
+
+                isGameOver = false;
                 gameOverSelect = 0;
             }
-
-            if (CheckHitKey(KEY_INPUT_DOWN))
+            else if (selectResult == 1)
             {
-                gameOverSelect = 1;
-            }
-
-            if (CheckHitKey(KEY_INPUT_RETURN))
-            {
-                if (gameOverSelect == 0)
-                {
-                    ResetPlayer();
-                    ResetEnemy();
-                    ResetEnemyB();
-                    ResetEnemyBBullet();
-                    ResetWorld();
-                    ResetCamera();
-
-                    isGameOver = false;
-                    gameOverSelect = 0;
-                }
-                else if(gameOverSelect ==1)
-                {
-                    isGameOver = false;
-                }
+                isGameOver = false;
             }
         }
 
