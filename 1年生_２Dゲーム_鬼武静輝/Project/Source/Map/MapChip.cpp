@@ -6,6 +6,20 @@
 
 MapChipData g_MapChip[WORLD_MAX][MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
+void InitMapChip()
+{
+	for (int world = 0; world < WORLD_MAX; world++)
+	{
+		for (int y = 0; y < MAP_CHIP_Y_NUM; y++)
+		{
+			for (int x = 0; x < MAP_CHIP_X_NUM; x++)
+			{
+				g_MapChip[world][y][x].mapChip = MAP_CHIP_NONE;
+			}
+		}
+	}
+}
+
 void LoadMapChipData(WorldType world)
 {
 	FILE* fp;

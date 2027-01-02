@@ -16,6 +16,9 @@ void InitMap()
 
 void LoadMap()
 {
+	InitMapChip();
+	InitBlock();
+
 	LoadMapChipData(WORLD_LIGHT);
 	LoadMapChipData(WORLD_SHADOW);
 	LoadBlock();

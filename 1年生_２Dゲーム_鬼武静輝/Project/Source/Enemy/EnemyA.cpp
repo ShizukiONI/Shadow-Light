@@ -36,8 +36,11 @@ void InitEnemy()
 void LoadEnemyMap()
 {
 	FILE* fp;
+	char filePath[128];
 
-	if (fopen_s(&fp, "Data/Map/Stage1/LightMap.bin", "rb") != 0)return;
+	sprintf_s(filePath, sizeof(filePath), "Data/Map/Stage%d/LightMap.bin", g_CurrentStage);
+
+	if (fopen_s(&fp, filePath, "rb") != 0)return;
 
 	g_EnemyMapCount = 0;
 

@@ -3,6 +3,7 @@
 #include "../Collision/Collision.h"
 #include "../Player/Player.h"
 #include "../Map/MapChip.h"
+#include "../Map/MapManager.h"
 #include "../Camera/Camera.h"
 #include "math.h"
 
@@ -83,8 +84,11 @@ void LoadEnemyB()
 void LoadEnemyBMap()
 {
     FILE* fp;
+    char filePath[128];
 
-    if (fopen_s(&fp, "Data/Map/Stage1/LightMap.bin", "rb") != 0)return;
+    sprintf_s(filePath, sizeof(filePath), "Data/Map/Stage%d/LightMap.bin");
+
+    if (fopen_s(&fp, filePath, "rb") != 0)return;
 
     g_EnemyBMapCount = 0;
 
